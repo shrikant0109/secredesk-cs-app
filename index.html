@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecreDesk — Company Secretary Practice Suite (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SecreDesk</span>
+          <span class="brand-tag">CS Practice Suite</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">CS Core Practice</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="clients">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+          <span>Clients</span>
+          <span class="nav-badge" id="navClientsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="meetings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>Board &amp; Meetings</span>
+          <span class="nav-badge" id="navMeetingsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          <span>ROC &amp; Records</span>
+          <span class="nav-badge badge-warn" id="navPendingCount">0</span>
+        </button>
+        <button class="nav-item" data-view="audits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Secretarial Audit</span>
+        </button>
+
+        <div class="nav-group-label">Coordination &amp; Office</div>
+        <button class="nav-item" data-view="ca-docs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M2 20h20"/></svg>
+          <span>CA Financial Docs</span>
+        </button>
+        <button class="nav-item" data-view="billing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+          <span>Fee Billing</span>
+        </button>
+
+        <div class="nav-group-label">Tools</div>
+        <button class="nav-item" data-action="open-backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="demo-pill">
+          <span class="dot"></span>
+          <span>Local Demo • Auto-saved</span>
+        </div>
+        <div class="user-card">
+          <div class="avatar">CS</div>
+          <div class="user-info">
+            <div class="user-name">Meera Deshmukh &amp; Co.</div>
+            <div class="user-role">Company Secretary in Practice</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearch" placeholder="Search clients, CIN, ROC forms, meetings, MR-3..." aria-label="Global search" />
+            <kbd class="search-kbd">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="fy-selector">
+            <label for="globalFY">FY</label>
+            <select id="globalFY" aria-label="Select Financial Year">
+              <option value="ALL">All Years</option>
+              <option value="2026-27" selected>2026-27</option>
+              <option value="2025-26">2025-26</option>
+              <option value="2024-25">2024-25</option>
+            </select>
+          </div>
+          <div class="quick-add-wrap">
+            <button class="btn btn-primary" id="quickAddBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Quick Add</span>
+            </button>
+            <div class="dropdown-menu" id="quickAddMenu" hidden>
+              <button data-quick="client">New Client Entity</button>
+              <button data-quick="meeting">Schedule Board / AGM</button>
+              <button data-quick="record">New ROC Filing / Action</button>
+              <button data-quick="audit">New Secretarial Audit (MR-3)</button>
+              <button data-quick="cadoc">Log CA Financial Document</button>
+              <button data-quick="invoice">New Fee Invoice</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <main class="content" id="mainContent">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="page-head">
+            <div>
+              <h1>CS Practice Dashboard</h1>
+              <p class="page-sub">Company law compliance, board meetings, ROC filings, secretarial audits, and CA document handoffs.</p>
+            </div>
+            <div class="page-actions">
+              <span class="date-chip" id="todayDateLabel"></span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>ROC &amp; Compliance Status</h2>
+                  <p class="card-sub">Filings, corporate actions &amp; statutory books for selected FY</p>
+                </div>
+              </div>
+              <div class="chart-donut-wrap" id="complianceDonutChart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Fee Billing Summary</h2>
+                  <p class="card-sub">Collected vs pending CS professional fees (₹)</p>
+                </div>
+              </div>
+              <div class="chart-bar-wrap" id="billingBarChart"></div>
+            </article>
+          </div>
+
+          <div class="grid-2 grid-uneven">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Priority ROC Deadlines &amp; Legal Filings</h2>
+                  <p class="card-sub">Company law tasks requiring immediate attention</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="records">View all</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Filing / Action</th>
+                      <th>Client</th>
+                      <th>Due Date</th>
+                      <th>Status</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="urgentDeadlinesBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>DSC &amp; Director KYC Alerts</h2>
+                  <p class="card-sub">Expiring director signatures &amp; upcoming meetings</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="clients">Clients</button>
+              </div>
+              <ul class="alert-list" id="dscAlertsList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- CLIENTS VIEW -->
+        <section class="view" id="view-clients">
+          <div class="page-head">
+            <div>
+              <h1>Clients Directory</h1>
+              <p class="page-sub">Manage companies, LLPs, directors, registered office details, DSC validity, and assigned CA firms.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="clients">Export CSV</button>
+              <button class="btn btn-primary" id="addClientBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Client
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="clientSearch" placeholder="Filter by name, CIN, director, CA firm..." />
+                <select class="select select-sm" id="clientTypeFilter">
+                  <option value="ALL">All Entity Types</option>
+                  <option value="Pvt Ltd">Pvt Ltd</option>
+                  <option value="Public Ltd">Public Ltd</option>
+                  <option value="LLP">LLP</option>
+                  <option value="OPC">OPC</option>
+                  <option value="Section 8">Section 8</option>
+                </select>
+                <select class="select select-sm" id="clientStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Dormant">Dormant</option>
+                  <option value="Strike-Off">Strike-Off</option>
+                </select>
+              </div>
+              <span class="result-count" id="clientResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Entity &amp; CIN / LLPIN</th>
+                    <th>Type</th>
+                    <th>Director / Contact</th>
+                    <th>Assigned CA Firm</th>
+                    <th class="text-right">Paid-up Capital</th>
+                    <th>DSC Expiry</th>
+                    <th>Open Tasks</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOARD & MEETINGS VIEW -->
+        <section class="view" id="view-meetings">
+          <div class="page-head">
+            <div>
+              <h1>Board &amp; Shareholder Meetings</h1>
+              <p class="page-sub">Plan Board Meetings, AGMs, EGMs, track SS-1 / SS-2 notices, attendance, resolutions, and signed minutes.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="meetings">Export CSV</button>
+              <button class="btn btn-primary" id="addMeetingBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Schedule Meeting
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-3" id="meetingKpis"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="meetingSearch" placeholder="Filter by client, agenda, resolution..." />
+                <select class="select select-sm" id="meetingTypeFilter">
+                  <option value="ALL">All Meeting Types</option>
+                  <option value="Board Meeting">Board Meeting</option>
+                  <option value="AGM">AGM</option>
+                  <option value="EGM">EGM</option>
+                  <option value="Committee Meeting">Committee Meeting</option>
+                </select>
+                <select class="select select-sm" id="meetingStatusFilter">
+                  <option value="ALL">All Minutes Status</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Draft Minutes">Draft Minutes</option>
+                  <option value="Circulated">Circulated</option>
+                  <option value="Signed">Signed</option>
+                </select>
+              </div>
+              <span class="result-count" id="meetingResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Meeting &amp; Key Agenda</th>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Meeting Date</th>
+                    <th>Notice Sent</th>
+                    <th>Quorum</th>
+                    <th>Minutes Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="meetingsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROC & STATUTORY RECORDS VIEW -->
+        <section class="view" id="view-records">
+          <div class="page-head">
+            <div>
+              <h1>ROC Filings &amp; Statutory Records</h1>
+              <p class="page-sub">Manage MCA forms, corporate actions (share changes, office shifts, name updates), statutory registers, and DSC/KYC.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="records">Export CSV</button>
+              <button class="btn btn-primary" id="addRecordBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Filing / Action
+              </button>
+            </div>
+          </div>
+
+          <div class="status-tabs" id="recordStatusTabs">
+            <button class="tab active" data-status="ALL">All</button>
+            <button class="tab" data-status="Overdue">Overdue</button>
+            <button class="tab" data-status="Pending">Pending</button>
+            <button class="tab" data-status="In Progress">In Progress</button>
+            <button class="tab" data-status="Filed">Filed</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="recordSearch" placeholder="Filter by form, SRN, client..." />
+                <select class="select select-sm" id="recordCategoryFilter">
+                  <option value="ALL">All Categories</option>
+                  <option value="ROC Filing">ROC Filing</option>
+                  <option value="Corporate Action">Corporate Action</option>
+                  <option value="Statutory Register">Statutory Register</option>
+                  <option value="KYC & DSC">KYC &amp; DSC</option>
+                </select>
+                <select class="select select-sm" id="recordClientFilter">
+                  <option value="ALL">All Clients</option>
+                </select>
+              </div>
+              <span class="result-count" id="recordResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Form / Record</th>
+                    <th>Client</th>
+                    <th>Category</th>
+                    <th>FY</th>
+                    <th>Due Date</th>
+                    <th>SRN / Ref</th>
+                    <th class="text-right">Govt + Fee</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECRETARIAL AUDIT VIEW -->
+        <section class="view" id="view-audits">
+          <div class="page-head">
+            <div>
+              <h1>Secretarial Audit &amp; Certifications</h1>
+              <p class="page-sub">Exclusively Practicing CS engagements: Form MR-3 Secretarial Audit, MGT-8 certification, 24A reports, and legal due diligence.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="audits">Export CSV</button>
+              <button class="btn btn-primary" id="addAuditBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Audit / Cert
+              </button>
+            </div>
+          </div>
+
+          <div class="role-banner role-banner-cs">
+            <strong>CS Exclusive Scope (Companies Act, 2013 — Sec. 204):</strong> Only a Practicing Company Secretary (PCS) can conduct a Secretarial Audit (Form MR-3) and certify Annual Returns (Form MGT-8). Statutory &amp; tax audits are handled separately by the client's CA firm.
+          </div>
+
+          <div class="kpi-grid kpi-grid-3" id="auditKpis"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="auditSearch" placeholder="Filter by client, MR-3, UDIN, notes..." />
+                <select class="select select-sm" id="auditTypeFilter">
+                  <option value="ALL">All Audit Types</option>
+                  <option value="MR-3 Secretarial Audit">MR-3 Secretarial Audit</option>
+                  <option value="MGT-8 Certification">MGT-8 Certification</option>
+                  <option value="Sec. Compliance (24A)">Sec. Compliance (24A)</option>
+                  <option value="Compliance Due Diligence">Compliance Due Diligence</option>
+                </select>
+                <select class="select select-sm" id="auditStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Observations Open">Observations Open</option>
+                  <option value="Certified">Certified</option>
+                </select>
+              </div>
+              <span class="result-count" id="auditResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Engagement &amp; Scope</th>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>FY</th>
+                    <th>Due Date</th>
+                    <th>UDIN / Ref</th>
+                    <th class="text-right">Observations</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="auditsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CA FINANCIAL DOCS VIEW -->
+        <section class="view" id="view-ca-docs">
+          <div class="page-head">
+            <div>
+              <h1>Financial Docs <span class="heading-tag">From CA Firm</span></h1>
+              <p class="page-sub">Track audited accounts, reports, and certificates prepared by each client's CA firm that your CS office needs for ROC filings &amp; board adoption.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="caDocs">Export CSV</button>
+              <button class="btn btn-primary" id="addCaDocBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Log CA Document
+              </button>
+            </div>
+          </div>
+
+          <div class="role-banner role-banner-ca">
+            <strong>CA vs CS Boundary:</strong> Accounting, statutory/tax audits, GST, Income Tax, TDS, and Net Worth certificates are prepared by the <strong>client's CA firm</strong>. This tracker keeps a clean handover checklist so your CS office gets signed copies on time for <code>AOC-4</code>, <code>Form 8</code>, <code>PAS-3</code>, and Board/AGM adoption.
+          </div>
+
+          <div class="kpi-grid kpi-grid-4" id="caDocKpis"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="caDocSearch" placeholder="Filter by client, CA firm, doc, used for..." />
+                <select class="select select-sm" id="caDocTypeFilter">
+                  <option value="ALL">All Document Types</option>
+                  <option value="Audited Balance Sheet & P&L">Audited Balance Sheet &amp; P&amp;L</option>
+                  <option value="Statutory Audit Report">Statutory Audit Report</option>
+                  <option value="LLP Statement of Accounts">LLP Statement of Accounts</option>
+                  <option value="Net Worth Certificate">Net Worth Certificate</option>
+                  <option value="Valuation Report">Valuation Report</option>
+                  <option value="Form 10B / CSR Report">Form 10B / CSR Report</option>
+                </select>
+                <select class="select select-sm" id="caDocStatusFilter">
+                  <option value="ALL">All Handover Statuses</option>
+                  <option value="Awaiting from CA">Awaiting from CA</option>
+                  <option value="Received">Received</option>
+                  <option value="Under CS Check">Under CS Check</option>
+                  <option value="Attached to ROC">Attached to ROC</option>
+                </select>
+              </div>
+              <span class="result-count" id="caDocResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Document &amp; File</th>
+                    <th>Client</th>
+                    <th>Prepared By (CA Firm)</th>
+                    <th>Needed For</th>
+                    <th>FY</th>
+                    <th class="text-right">Turnover (Ref)</th>
+                    <th class="text-right">Net Profit (Ref)</th>
+                    <th>Handover Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="caDocsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BILLING VIEW -->
+        <section class="view" id="view-billing">
+          <div class="page-head">
+            <div>
+              <h1>Fee Billing</h1>
+              <p class="page-sub">Track secretarial retainers, ROC filing fees, MR-3 audit fees, and govt challan reimbursements.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" data-export="invoices">Export CSV</button>
+              <button class="btn btn-primary" id="addInvoiceBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Create Invoice
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-3" id="billingKpis"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input type="search" class="input input-sm" id="invoiceSearch" placeholder="Filter by invoice no., client, description..." />
+                <select class="select select-sm" id="invoiceStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </div>
+              <span class="result-count" id="invoiceResultCount"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Client</th>
+                    <th>Service Description</th>
+                    <th>FY</th>
+                    <th>Issue Date</th>
+                    <th class="text-right">Amount</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Client Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="clientDrawer" aria-label="Client Details" hidden>
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-eyebrow" id="drawerEntityType">Pvt Ltd</div>
+        <h2 id="drawerClientName">Client Name</h2>
+        <div class="mono text-muted small" id="drawerCin"></div>
+      </div>
+      <button class="icon-btn" id="drawerClose" aria-label="Close drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="dtab active" data-dtab="overview">KYC</button>
+      <button class="dtab" data-dtab="meetings">Meetings (<span id="dtabMtgCount">0</span>)</button>
+      <button class="dtab" data-dtab="records">ROC (<span id="dtabRecCount">0</span>)</button>
+      <button class="dtab" data-dtab="cadocs">CA Docs (<span id="dtabCaCount">0</span>)</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <button class="btn btn-secondary" id="drawerEditBtn">Edit Client</button>
+      <button class="btn btn-primary" id="drawerAddRecordBtn">+ Add ROC Filing</button>
+    </div>
+  </aside>
+
+  <!-- Generic Form Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Add Item</h2>
+        <button class="icon-btn" id="modalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button type="submit" form="modalForm" class="btn btn-primary" id="modalSubmit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Preview Modal (Meeting Minutes / CA Handoff Summary) -->
+  <div class="modal-backdrop" id="reportBackdrop" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-head no-print">
+        <h2 id="reportModalTitle">Document Preview</h2>
+        <div class="modal-head-actions">
+          <button class="btn btn-primary btn-sm" id="printReportBtn">Print / Save PDF</button>
+          <button class="icon-btn" id="reportClose" aria-label="Close preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body print-area" id="reportPreviewContent"></div>
+    </div>
+  </div>
+
+  <!-- Backup / Data Modal -->
+  <div class="modal-backdrop" id="backupBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+      <div class="modal-head">
+        <h2 id="backupTitle">Export, Backup &amp; Demo Data</h2>
+        <button class="icon-btn" id="backupClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small mb-4">
+          This demo stores all records locally inside your browser's <code>localStorage</code>. Export Excel-ready CSV files, take a full JSON backup, or restore default sample data below.
+        </p>
+        <div class="backup-grid">
+          <button class="backup-card" data-export="clients">
+            <strong>Clients CSV</strong>
+            <span>Companies, LLPs &amp; CA firm contacts</span>
+          </button>
+          <button class="backup-card" data-export="meetings">
+            <strong>Board &amp; Meetings CSV</strong>
+            <span>Agendas, notices &amp; minutes status</span>
+          </button>
+          <button class="backup-card" data-export="records">
+            <strong>ROC &amp; Records CSV</strong>
+            <span>Filings, actions, registers &amp; SRNs</span>
+          </button>
+          <button class="backup-card" data-export="audits">
+            <strong>Secretarial Audit CSV</strong>
+            <span>MR-3, MGT-8, 24A &amp; UDINs</span>
+          </button>
+          <button class="backup-card" data-export="caDocs">
+            <strong>CA Financial Docs CSV</strong>
+            <span>Handover tracker for AOC-4/PAS-3</span>
+          </button>
+          <button class="backup-card" data-export="invoices">
+            <strong>Fee Billing CSV</strong>
+            <span>Invoices &amp; payment status</span>
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="downloadJsonBtn">Download Full JSON Backup</button>
+          <label class="btn btn-secondary file-btn">
+            Import JSON Backup
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <button class="btn btn-danger-ghost" id="resetDemoBtn">Reset Demo Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmBackdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Confirm Action</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="text-muted"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
